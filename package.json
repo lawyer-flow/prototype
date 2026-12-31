@@ -1,0 +1,38 @@
+{
+  "name": "lawyer-flow-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "bun --bun vite",
+    "build": "bun run typecheck && bun --bun vite build",
+    "preview": "bun --bun vite preview",
+    "test:e2e": "playwright test",
+    "lint": "eslint src tests *.config.ts",
+    "typecheck": "node node_modules/typescript7/bin/tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6",
+    "typescript-eslint": "^8.79.0",
+    "typescript7": "npm:typescript@^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

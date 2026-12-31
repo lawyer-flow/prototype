@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "title": "Primer prototipo",
+    "summary": "La vista inicial reúne el directorio, los recuentos de clientes y los filtros. Los recordatorios se presentan en una tabla.",
+    "notes": {
+      "agenda": "Los totales ocupan la primera fila. Debajo, la tabla reúne acción, expediente, fecha, estado y controles de edición.",
+      "clientes": "Tres bloques resumen la cartera antes del listado. En móvil se mantiene la tabla y hay que desplazarse para consultar otras columnas.",
+      "expedientes": "Los resúmenes de abiertos y cerrados preceden a la lista. Cada asunto incluye fecha de apertura y fase actual.",
+      "ficha": "El seguimiento tiene forma de secuencia. Cada paso incluye una explicación y controles propios."
+    }
+  },
+  {
+    "id": 2,
+    "title": "Agenda por fechas",
+    "summary": "Los recordatorios se agrupan en vencidos, hoy y próximos. Cada fila permite completar la tarea o cambiar su fecha.",
+    "notes": {
+      "agenda": "La fecha organiza la lectura en tres grupos. La tarea y su expediente aparecen juntos, con las acciones al lado.",
+      "clientes": "La búsqueda y los filtros se agrupan sobre la tabla. La columna de documento permite distinguir las fichas.",
+      "expedientes": "Se reduce el espacio antes del listado. Área, cliente y fase actual ayudan a distinguir los asuntos.",
+      "ficha": "Los datos del expediente se sitúan antes de las fases. Se puede cambiar el estado de cada una en la misma lista."
+    }
+  },
+  {
+    "id": 3,
+    "title": "Navegación móvil",
+    "summary": "La agenda pasa a ser la pantalla de inicio. En móvil, las tres secciones quedan al alcance del pulgar en la barra inferior.",
+    "notes": {
+      "agenda": "El color del margen distingue los grupos. La fecha abre cada fila y los botones de completar y reprogramar quedan a la derecha.",
+      "clientes": "El recuento pasa bajo el título. En móvil cada persona ocupa una fila adaptada al ancho disponible.",
+      "expedientes": "El recuento se integra bajo el título y el estado se muestra al final de la fila.",
+      "ficha": "La ficha distingue los estados con puntos de color y compacta la edición de las fases."
+    }
+  },
+  {
+    "id": 4,
+    "title": "Resumen del día",
+    "summary": "Aparece una columna con la fecha, los recuentos y el progreso diario. Los títulos adoptan una tipografía con remates.",
+    "notes": {
+      "agenda": "El resumen del día reúne fecha, vencidos y progreso. En escritorio acompaña a la lista en una columna independiente.",
+      "clientes": "El listado conserva búsqueda y filtro de estado. La tipografía y los tonos cálidos distinguen esta versión.",
+      "expedientes": "En escritorio el buscador y los filtros comparten línea. El título del asunto sirve de acceso a la ficha.",
+      "ficha": "Las fases ganan protagonismo y aparece una barra de progreso. Los datos del asunto pasan a la columna secundaria en escritorio."
+    }
+  },
+  {
+    "id": 5,
+    "title": "Paleta índigo",
+    "summary": "Se aclara la navegación lateral y se retiran las franjas de color de las filas. El resumen gana una cabecera de color índigo.",
+    "notes": {
+      "agenda": "Desaparecen las franjas laterales. El color queda en los títulos de grupo, las fechas y la cabecera del resumen.",
+      "clientes": "Se usa índigo para la acción principal y el filtro seleccionado. El listado mantiene la misma organización.",
+      "expedientes": "La cabecera y la selección adoptan la paleta índigo. Los estados de expediente conservan su propio indicador.",
+      "ficha": "El progreso se tiñe de índigo. Los indicadores y selectores identifican las fases hechas, en curso y pendientes."
+    }
+  },
+  {
+    "id": 6,
+    "title": "Controles y espacio",
+    "summary": "Se ajustan los botones, el espaciado y los textos largos. Prueba a buscar un cliente y a editar su ficha.",
+    "notes": {
+      "agenda": "Se ajustan los controles y la separación entre filas. Compara cuánto espacio queda para leer una tarea larga.",
+      "clientes": "El buscador y los filtros ganan espacio y se ajustan las áreas de pulsación. Prueba a escribir y cambiar de filtro.",
+      "expedientes": "Se afina la separación entre columnas y el tamaño de los controles. Compara el espacio dedicado a cada nombre.",
+      "ficha": "Se ajustan el espacio de cada fase y los controles de edición. Compara su tamaño en la vista móvil."
+    }
+  },
+  {
+    "id": 7,
+    "title": "Estados de las fases",
+    "summary": "Se unifican los colores de los controles y los estados. Entra en una ficha para comparar cómo se distingue cada fase.",
+    "notes": {
+      "agenda": "La estructura se mantiene. El cambio de colores se aprecia mejor en los estados de las fases, dentro de Ficha.",
+      "clientes": "Los colores de texto, estados y controles se definen en una paleta común para toda la aplicación.",
+      "expedientes": "La lista conserva la organización de la v6. En Ficha se aprecia mejor la nueva jerarquía de los estados.",
+      "ficha": "El estado en curso adopta el color principal y el estado pendiente se vuelve más discreto."
+    }
+  },
+  {
+    "id": 8,
+    "title": "Temas y modo oscuro",
+    "summary": "El selector de temas permite probar paletas. El control de sol y luna alterna el modo claro y oscuro.",
+    "notes": {
+      "agenda": "La cabecera incorpora los controles de tema. Abre el prototipo para probar el modo oscuro y cambiar de paleta.",
+      "clientes": "La tabla, el formulario y los filtros siguen el tema elegido. Puedes probar las combinaciones al abrir el HTML.",
+      "expedientes": "La navegación y los filtros mantienen el estilo del tema elegido. Las capturas muestran el modo claro de inicio.",
+      "ficha": "El selector de estado tiene un diseño propio. Abre la ficha en el prototipo para probarlo con el modo oscuro."
+    }
+  },
+  {
+    "id": 9,
+    "title": "Azul Barcelona",
+    "summary": "La navegación superior libera espacio para leer. El calendario filtra la agenda y la silueta de Barcelona acompaña el progreso.",
+    "notes": {
+      "agenda": "El calendario permite filtrar por día. La fecha se puede editar en la fila y el círculo sirve para completar la tarea.",
+      "clientes": "Las pestañas incluyen recuentos por estado. El documento se retira del listado y se mantiene disponible en la ficha.",
+      "expedientes": "El área pasa bajo el título. La columna de fases indica cuál está en curso y cuántas se han hecho.",
+      "ficha": "El progreso se divide por fases. El menú de cada paso permite reordenarlo y el bloque de notas se puede editar."
+    }
+  },
+  {
+    "id": 10,
+    "title": "Demo del despacho",
+    "summary": "La demo conserva el cambio claro y oscuro. Desde el expediente puedes abrir la ficha del titular. El selector de paletas queda en una variante aparte.",
+    "notes": {
+      "agenda": "La agenda conserva el calendario de la v9 y traslada las paletas a una variante independiente.",
+      "clientes": "La ficha enlaza con los asuntos de la persona. Prueba a abrir un expediente y a volver pulsando el nombre del titular.",
+      "expedientes": "El listado conserva los recuentos por estado y el progreso de cada asunto. Abre una fila para consultar su titular.",
+      "ficha": "El nombre del titular bajo el título enlaza con su ficha. El recorrido de vuelta conserva el contexto."
+    }
+  },
+  {
+    "id": 11,
+    "title": "Progreso del día",
+    "summary": "El resumen se sitúa encima del calendario. La agenda da prioridad a las tareas pendientes y mantiene a la vista el progreso diario.",
+    "notes": {
+      "agenda": "El progreso del día encabeza la columna lateral. La agenda permite contraer grupos y filtrar por fecha.",
+      "clientes": "Desde el directorio se puede buscar por nombre, documento, correo o teléfono y consultar los expedientes abiertos.",
+      "expedientes": "El listado combina cliente, fase en curso y estado del expediente. La vista móvil prioriza la lectura de cada asunto.",
+      "ficha": "La ficha reúne fases, notas y recordatorios pendientes. El enlace al titular permite consultar sus datos de contacto."
+    }
+  }
+]

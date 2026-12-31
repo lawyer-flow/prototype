@@ -1,0 +1,504 @@
+/* Lawyer Flow 11 · Sistema de color autónomo.
+   html[data-palette="azul|grafito|mar|piedra|pino|tinta"][data-mode="light|dark"]
+   El primer par es el predeterminado. Las vistas solo consumen roles.
+   Para modificar un tema, edita sus dos escalas. */
+
+/* 1. Valores base, compartidos también por el selector temporal. */
+:root {
+  /* azul · light */
+  --azul-light-base: #f6f7fb;
+  --azul-light-paper: #ffffff;
+  --azul-light-raised: #ffffff;
+  --azul-light-ink: #18233b;
+  --azul-light-secondary: #586780;
+  --azul-light-border: #e1e5ef;
+  --azul-light-edge: #cbd3e1;
+  --azul-light-outline: #7c899f;
+  --azul-light-accent: #3357cb;
+  --azul-light-hover: #2445b4;
+  --azul-light-inverse: #ffffff;
+  --azul-light-late: #b63045;
+  --azul-light-good: #167357;
+  --azul-light-shade: #e8efff;
+  --azul-light-mural: #1d387f;
+  --azul-light-sketch: #7698e5;
+  /* azul · dark */
+  --azul-dark-base: #10141e;
+  --azul-dark-paper: #191f2c;
+  --azul-dark-raised: #222a3c;
+  --azul-dark-ink: #e8edfa;
+  --azul-dark-secondary: #a9b6d0;
+  --azul-dark-border: #30394d;
+  --azul-dark-edge: #47546d;
+  --azul-dark-outline: #8292b1;
+  --azul-dark-accent: #98b6ff;
+  --azul-dark-hover: #b0c7ff;
+  --azul-dark-inverse: #10204a;
+  --azul-dark-late: #ff95a3;
+  --azul-dark-good: #80dab9;
+  --azul-dark-shade: #242f4a;
+  --azul-dark-mural: #1b305c;
+  --azul-dark-sketch: #698cd9;
+  /* grafito · light */
+  --grafito-light-base: #f5f6f7;
+  --grafito-light-paper: #ffffff;
+  --grafito-light-raised: #ffffff;
+  --grafito-light-ink: #1b2635;
+  --grafito-light-secondary: #566171;
+  --grafito-light-border: #e0e5e9;
+  --grafito-light-edge: #c4cdd5;
+  --grafito-light-outline: #747f8b;
+  --grafito-light-accent: #364c67;
+  --grafito-light-hover: #203652;
+  --grafito-light-inverse: #ffffff;
+  --grafito-light-late: #ae3844;
+  --grafito-light-good: #226b52;
+  --grafito-light-shade: #e8edf4;
+  --grafito-light-mural: #253449;
+  --grafito-light-sketch: #90a5bc;
+  /* grafito · dark */
+  --grafito-dark-base: #14171b;
+  --grafito-dark-paper: #1c2026;
+  --grafito-dark-raised: #272c34;
+  --grafito-dark-ink: #f0f3f9;
+  --grafito-dark-secondary: #b4bfcc;
+  --grafito-dark-border: #343c46;
+  --grafito-dark-edge: #4e5968;
+  --grafito-dark-outline: #8997a8;
+  --grafito-dark-accent: #b6c9e6;
+  --grafito-dark-hover: #d1e2fb;
+  --grafito-dark-inverse: #15253a;
+  --grafito-dark-late: #ff9caa;
+  --grafito-dark-good: #89d2b7;
+  --grafito-dark-shade: #2d3746;
+  --grafito-dark-mural: #283649;
+  --grafito-dark-sketch: #8da3c6;
+  /* mar · light */
+  --mar-light-base: #f3f7f9;
+  --mar-light-paper: #ffffff;
+  --mar-light-raised: #ffffff;
+  --mar-light-ink: #112b40;
+  --mar-light-secondary: #48667b;
+  --mar-light-border: #d7e4ea;
+  --mar-light-edge: #c1d4df;
+  --mar-light-outline: #6e8999;
+  --mar-light-accent: #096488;
+  --mar-light-hover: #084d6b;
+  --mar-light-inverse: #ffffff;
+  --mar-light-late: #b03343;
+  --mar-light-good: #156f57;
+  --mar-light-shade: #e1f1f8;
+  --mar-light-mural: #0b4462;
+  --mar-light-sketch: #74bfdb;
+  /* mar · dark */
+  --mar-dark-base: #101821;
+  --mar-dark-paper: #19242e;
+  --mar-dark-raised: #223141;
+  --mar-dark-ink: #e5f2fd;
+  --mar-dark-secondary: #a8bed0;
+  --mar-dark-border: #324250;
+  --mar-dark-edge: #455b70;
+  --mar-dark-outline: #819aaa;
+  --mar-dark-accent: #7bcaec;
+  --mar-dark-hover: #98dbfa;
+  --mar-dark-inverse: #09283a;
+  --mar-dark-late: #ff9d9a;
+  --mar-dark-good: #8bdbb7;
+  --mar-dark-shade: #203a4d;
+  --mar-dark-mural: #103b55;
+  --mar-dark-sketch: #68b2ce;
+  /* piedra · light */
+  --piedra-light-base: #f8f7f4;
+  --piedra-light-paper: #fffefa;
+  --piedra-light-raised: #ffffff;
+  --piedra-light-ink: #292926;
+  --piedra-light-secondary: #686252;
+  --piedra-light-border: #e3e0d9;
+  --piedra-light-edge: #cbc6bf;
+  --piedra-light-outline: #8a8275;
+  --piedra-light-accent: #735533;
+  --piedra-light-hover: #5e4121;
+  --piedra-light-inverse: #ffffff;
+  --piedra-light-late: #b02b3b;
+  --piedra-light-good: #2c6953;
+  --piedra-light-shade: #f3eadd;
+  --piedra-light-mural: #493927;
+  --piedra-light-sketch: #d6b489;
+  /* piedra · dark */
+  --piedra-dark-base: #181817;
+  --piedra-dark-paper: #232322;
+  --piedra-dark-raised: #302e2a;
+  --piedra-dark-ink: #f3eee8;
+  --piedra-dark-secondary: #c6beb3;
+  --piedra-dark-border: #393837;
+  --piedra-dark-edge: #59554d;
+  --piedra-dark-outline: #958d80;
+  --piedra-dark-accent: #e8c69b;
+  --piedra-dark-hover: #f0d5af;
+  --piedra-dark-inverse: #352816;
+  --piedra-dark-late: #ff9f9e;
+  --piedra-dark-good: #9aceac;
+  --piedra-dark-shade: #41372b;
+  --piedra-dark-mural: #423627;
+  --piedra-dark-sketch: #c5a37b;
+  /* pino · light */
+  --pino-light-base: #f5f8f6;
+  --pino-light-paper: #fffffe;
+  --pino-light-raised: #ffffff;
+  --pino-light-ink: #142f30;
+  --pino-light-secondary: #536c6a;
+  --pino-light-border: #d8e5e0;
+  --pino-light-edge: #bccfca;
+  --pino-light-outline: #758c86;
+  --pino-light-accent: #0b6962;
+  --pino-light-hover: #06534e;
+  --pino-light-inverse: #ffffff;
+  --pino-light-late: #b03241;
+  --pino-light-good: #267041;
+  --pino-light-shade: #e2f2eb;
+  --pino-light-mural: #114b48;
+  --pino-light-sketch: #63b4a1;
+  /* pino · dark */
+  --pino-dark-base: #121819;
+  --pino-dark-paper: #1c2426;
+  --pino-dark-raised: #252f32;
+  --pino-dark-ink: #e6efef;
+  --pino-dark-secondary: #b0c1c2;
+  --pino-dark-border: #334044;
+  --pino-dark-edge: #495e62;
+  --pino-dark-outline: #8ba1a1;
+  --pino-dark-accent: #90cebd;
+  --pino-dark-hover: #ace1d2;
+  --pino-dark-inverse: #102724;
+  --pino-dark-late: #ff9e97;
+  --pino-dark-good: #b4d99e;
+  --pino-dark-shade: #293c39;
+  --pino-dark-mural: #1d3938;
+  --pino-dark-sketch: #72a99e;
+  /* tinta · light */
+  --tinta-light-base: #f8f6f4;
+  --tinta-light-paper: #fffefd;
+  --tinta-light-raised: #ffffff;
+  --tinta-light-ink: #302536;
+  --tinta-light-secondary: #6f6071;
+  --tinta-light-border: #e8e1e4;
+  --tinta-light-edge: #d5cad2;
+  --tinta-light-outline: #968395;
+  --tinta-light-accent: #7a405f;
+  --tinta-light-hover: #622d49;
+  --tinta-light-inverse: #ffffff;
+  --tinta-light-late: #b32e32;
+  --tinta-light-good: #34694e;
+  --tinta-light-shade: #f6e9f0;
+  --tinta-light-mural: #542740;
+  --tinta-light-sketch: #cd8caa;
+  /* tinta · dark */
+  --tinta-dark-base: #17161b;
+  --tinta-dark-paper: #222128;
+  --tinta-dark-raised: #302e36;
+  --tinta-dark-ink: #f5eff6;
+  --tinta-dark-secondary: #bfb7c4;
+  --tinta-dark-border: #3c3942;
+  --tinta-dark-edge: #57505f;
+  --tinta-dark-outline: #98899b;
+  --tinta-dark-accent: #d7b5cf;
+  --tinta-dark-hover: #ecd2e6;
+  --tinta-dark-inverse: #321d31;
+  --tinta-dark-late: #ff9f98;
+  --tinta-dark-good: #9bd7bd;
+  --tinta-dark-shade: #3c303e;
+  --tinta-dark-mural: #402d42;
+  --tinta-dark-sketch: #b08baa;
+  --white: #ffffff;
+  --night: #0c1528;
+}
+
+/* 2. Selección de la escala. */
+:root,
+:root[data-palette='azul'][data-mode='light'] {
+  color-scheme: light;
+  --p-base: var(--azul-light-base);
+  --p-paper: var(--azul-light-paper);
+  --p-raised: var(--azul-light-raised);
+  --p-ink: var(--azul-light-ink);
+  --p-secondary: var(--azul-light-secondary);
+  --p-border: var(--azul-light-border);
+  --p-edge: var(--azul-light-edge);
+  --p-outline: var(--azul-light-outline);
+  --p-accent: var(--azul-light-accent);
+  --p-hover: var(--azul-light-hover);
+  --p-inverse: var(--azul-light-inverse);
+  --p-late: var(--azul-light-late);
+  --p-good: var(--azul-light-good);
+  --p-shade: var(--azul-light-shade);
+  --p-mural: var(--azul-light-mural);
+  --p-sketch: var(--azul-light-sketch);
+}
+:root[data-mode='dark'],
+:root[data-palette='azul'][data-mode='dark'] {
+  color-scheme: dark;
+  --p-base: var(--azul-dark-base);
+  --p-paper: var(--azul-dark-paper);
+  --p-raised: var(--azul-dark-raised);
+  --p-ink: var(--azul-dark-ink);
+  --p-secondary: var(--azul-dark-secondary);
+  --p-border: var(--azul-dark-border);
+  --p-edge: var(--azul-dark-edge);
+  --p-outline: var(--azul-dark-outline);
+  --p-accent: var(--azul-dark-accent);
+  --p-hover: var(--azul-dark-hover);
+  --p-inverse: var(--azul-dark-inverse);
+  --p-late: var(--azul-dark-late);
+  --p-good: var(--azul-dark-good);
+  --p-shade: var(--azul-dark-shade);
+  --p-mural: var(--azul-dark-mural);
+  --p-sketch: var(--azul-dark-sketch);
+}
+:root[data-palette='grafito'][data-mode='light'] {
+  color-scheme: light;
+  --p-base: var(--grafito-light-base);
+  --p-paper: var(--grafito-light-paper);
+  --p-raised: var(--grafito-light-raised);
+  --p-ink: var(--grafito-light-ink);
+  --p-secondary: var(--grafito-light-secondary);
+  --p-border: var(--grafito-light-border);
+  --p-edge: var(--grafito-light-edge);
+  --p-outline: var(--grafito-light-outline);
+  --p-accent: var(--grafito-light-accent);
+  --p-hover: var(--grafito-light-hover);
+  --p-inverse: var(--grafito-light-inverse);
+  --p-late: var(--grafito-light-late);
+  --p-good: var(--grafito-light-good);
+  --p-shade: var(--grafito-light-shade);
+  --p-mural: var(--grafito-light-mural);
+  --p-sketch: var(--grafito-light-sketch);
+}
+:root[data-palette='grafito'][data-mode='dark'] {
+  color-scheme: dark;
+  --p-base: var(--grafito-dark-base);
+  --p-paper: var(--grafito-dark-paper);
+  --p-raised: var(--grafito-dark-raised);
+  --p-ink: var(--grafito-dark-ink);
+  --p-secondary: var(--grafito-dark-secondary);
+  --p-border: var(--grafito-dark-border);
+  --p-edge: var(--grafito-dark-edge);
+  --p-outline: var(--grafito-dark-outline);
+  --p-accent: var(--grafito-dark-accent);
+  --p-hover: var(--grafito-dark-hover);
+  --p-inverse: var(--grafito-dark-inverse);
+  --p-late: var(--grafito-dark-late);
+  --p-good: var(--grafito-dark-good);
+  --p-shade: var(--grafito-dark-shade);
+  --p-mural: var(--grafito-dark-mural);
+  --p-sketch: var(--grafito-dark-sketch);
+}
+:root[data-palette='mar'][data-mode='light'] {
+  color-scheme: light;
+  --p-base: var(--mar-light-base);
+  --p-paper: var(--mar-light-paper);
+  --p-raised: var(--mar-light-raised);
+  --p-ink: var(--mar-light-ink);
+  --p-secondary: var(--mar-light-secondary);
+  --p-border: var(--mar-light-border);
+  --p-edge: var(--mar-light-edge);
+  --p-outline: var(--mar-light-outline);
+  --p-accent: var(--mar-light-accent);
+  --p-hover: var(--mar-light-hover);
+  --p-inverse: var(--mar-light-inverse);
+  --p-late: var(--mar-light-late);
+  --p-good: var(--mar-light-good);
+  --p-shade: var(--mar-light-shade);
+  --p-mural: var(--mar-light-mural);
+  --p-sketch: var(--mar-light-sketch);
+}
+:root[data-palette='mar'][data-mode='dark'] {
+  color-scheme: dark;
+  --p-base: var(--mar-dark-base);
+  --p-paper: var(--mar-dark-paper);
+  --p-raised: var(--mar-dark-raised);
+  --p-ink: var(--mar-dark-ink);
+  --p-secondary: var(--mar-dark-secondary);
+  --p-border: var(--mar-dark-border);
+  --p-edge: var(--mar-dark-edge);
+  --p-outline: var(--mar-dark-outline);
+  --p-accent: var(--mar-dark-accent);
+  --p-hover: var(--mar-dark-hover);
+  --p-inverse: var(--mar-dark-inverse);
+  --p-late: var(--mar-dark-late);
+  --p-good: var(--mar-dark-good);
+  --p-shade: var(--mar-dark-shade);
+  --p-mural: var(--mar-dark-mural);
+  --p-sketch: var(--mar-dark-sketch);
+}
+:root[data-palette='piedra'][data-mode='light'] {
+  color-scheme: light;
+  --p-base: var(--piedra-light-base);
+  --p-paper: var(--piedra-light-paper);
+  --p-raised: var(--piedra-light-raised);
+  --p-ink: var(--piedra-light-ink);
+  --p-secondary: var(--piedra-light-secondary);
+  --p-border: var(--piedra-light-border);
+  --p-edge: var(--piedra-light-edge);
+  --p-outline: var(--piedra-light-outline);
+  --p-accent: var(--piedra-light-accent);
+  --p-hover: var(--piedra-light-hover);
+  --p-inverse: var(--piedra-light-inverse);
+  --p-late: var(--piedra-light-late);
+  --p-good: var(--piedra-light-good);
+  --p-shade: var(--piedra-light-shade);
+  --p-mural: var(--piedra-light-mural);
+  --p-sketch: var(--piedra-light-sketch);
+}
+:root[data-palette='piedra'][data-mode='dark'] {
+  color-scheme: dark;
+  --p-base: var(--piedra-dark-base);
+  --p-paper: var(--piedra-dark-paper);
+  --p-raised: var(--piedra-dark-raised);
+  --p-ink: var(--piedra-dark-ink);
+  --p-secondary: var(--piedra-dark-secondary);
+  --p-border: var(--piedra-dark-border);
+  --p-edge: var(--piedra-dark-edge);
+  --p-outline: var(--piedra-dark-outline);
+  --p-accent: var(--piedra-dark-accent);
+  --p-hover: var(--piedra-dark-hover);
+  --p-inverse: var(--piedra-dark-inverse);
+  --p-late: var(--piedra-dark-late);
+  --p-good: var(--piedra-dark-good);
+  --p-shade: var(--piedra-dark-shade);
+  --p-mural: var(--piedra-dark-mural);
+  --p-sketch: var(--piedra-dark-sketch);
+}
+:root[data-palette='pino'][data-mode='light'] {
+  color-scheme: light;
+  --p-base: var(--pino-light-base);
+  --p-paper: var(--pino-light-paper);
+  --p-raised: var(--pino-light-raised);
+  --p-ink: var(--pino-light-ink);
+  --p-secondary: var(--pino-light-secondary);
+  --p-border: var(--pino-light-border);
+  --p-edge: var(--pino-light-edge);
+  --p-outline: var(--pino-light-outline);
+  --p-accent: var(--pino-light-accent);
+  --p-hover: var(--pino-light-hover);
+  --p-inverse: var(--pino-light-inverse);
+  --p-late: var(--pino-light-late);
+  --p-good: var(--pino-light-good);
+  --p-shade: var(--pino-light-shade);
+  --p-mural: var(--pino-light-mural);
+  --p-sketch: var(--pino-light-sketch);
+}
+:root[data-palette='pino'][data-mode='dark'] {
+  color-scheme: dark;
+  --p-base: var(--pino-dark-base);
+  --p-paper: var(--pino-dark-paper);
+  --p-raised: var(--pino-dark-raised);
+  --p-ink: var(--pino-dark-ink);
+  --p-secondary: var(--pino-dark-secondary);
+  --p-border: var(--pino-dark-border);
+  --p-edge: var(--pino-dark-edge);
+  --p-outline: var(--pino-dark-outline);
+  --p-accent: var(--pino-dark-accent);
+  --p-hover: var(--pino-dark-hover);
+  --p-inverse: var(--pino-dark-inverse);
+  --p-late: var(--pino-dark-late);
+  --p-good: var(--pino-dark-good);
+  --p-shade: var(--pino-dark-shade);
+  --p-mural: var(--pino-dark-mural);
+  --p-sketch: var(--pino-dark-sketch);
+}
+:root[data-palette='tinta'][data-mode='light'] {
+  color-scheme: light;
+  --p-base: var(--tinta-light-base);
+  --p-paper: var(--tinta-light-paper);
+  --p-raised: var(--tinta-light-raised);
+  --p-ink: var(--tinta-light-ink);
+  --p-secondary: var(--tinta-light-secondary);
+  --p-border: var(--tinta-light-border);
+  --p-edge: var(--tinta-light-edge);
+  --p-outline: var(--tinta-light-outline);
+  --p-accent: var(--tinta-light-accent);
+  --p-hover: var(--tinta-light-hover);
+  --p-inverse: var(--tinta-light-inverse);
+  --p-late: var(--tinta-light-late);
+  --p-good: var(--tinta-light-good);
+  --p-shade: var(--tinta-light-shade);
+  --p-mural: var(--tinta-light-mural);
+  --p-sketch: var(--tinta-light-sketch);
+}
+:root[data-palette='tinta'][data-mode='dark'] {
+  color-scheme: dark;
+  --p-base: var(--tinta-dark-base);
+  --p-paper: var(--tinta-dark-paper);
+  --p-raised: var(--tinta-dark-raised);
+  --p-ink: var(--tinta-dark-ink);
+  --p-secondary: var(--tinta-dark-secondary);
+  --p-border: var(--tinta-dark-border);
+  --p-edge: var(--tinta-dark-edge);
+  --p-outline: var(--tinta-dark-outline);
+  --p-accent: var(--tinta-dark-accent);
+  --p-hover: var(--tinta-dark-hover);
+  --p-inverse: var(--tinta-dark-inverse);
+  --p-late: var(--tinta-dark-late);
+  --p-good: var(--tinta-dark-good);
+  --p-shade: var(--tinta-dark-shade);
+  --p-mural: var(--tinta-dark-mural);
+  --p-sketch: var(--tinta-dark-sketch);
+}
+:root[data-mode='light'] {
+  --sample-azul: var(--azul-light-accent);
+  --sample-grafito: var(--grafito-light-accent);
+  --sample-mar: var(--mar-light-accent);
+  --sample-piedra: var(--piedra-light-accent);
+  --sample-pino: var(--pino-light-accent);
+  --sample-tinta: var(--tinta-light-accent);
+}
+:root[data-mode='dark'] {
+  --sample-azul: var(--azul-dark-accent);
+  --sample-grafito: var(--grafito-dark-accent);
+  --sample-mar: var(--mar-dark-accent);
+  --sample-piedra: var(--piedra-dark-accent);
+  --sample-pino: var(--pino-dark-accent);
+  --sample-tinta: var(--tinta-dark-accent);
+}
+
+/* 3. Roles de interfaz, interacción, estado y profundidad. */
+:root {
+  --canvas: var(--p-base);
+  --surface: var(--p-paper);
+  --popup: var(--p-raised);
+  --text: var(--p-ink);
+  --muted: var(--p-secondary);
+  --line: var(--p-border);
+  --edge: var(--p-edge);
+  --control: var(--p-outline);
+  --action: var(--p-accent);
+  --action-hover: var(--p-hover);
+  --on-action: var(--p-inverse);
+  --focus: var(--action);
+  --tint: var(--p-shade);
+  --danger: var(--p-late);
+  --on-danger: var(--on-action);
+  --success: var(--p-good);
+  --pending: var(--muted);
+  --in-progress: var(--action);
+  --done: var(--success);
+  --hover: color-mix(in srgb, var(--action) 5%, var(--surface));
+  --subtle: color-mix(in srgb, var(--canvas) 74%, var(--surface));
+  --warning: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  --illustration: var(--p-sketch);
+  --day-panel: var(--p-mural);
+  --day-text: var(--white);
+  --day-muted: color-mix(in srgb, var(--white) 84%, var(--day-panel));
+  --day-track: color-mix(in srgb, var(--white) 23%, var(--day-panel));
+  --notice-bg: var(--text);
+  --notice-text: var(--surface);
+  --scrim: color-mix(in srgb, var(--night) 39%, transparent);
+  --shadow: 0 2px 3px color-mix(in srgb, var(--night) 3%, transparent);
+  --elevation:
+    0 8px 26px color-mix(in srgb, var(--night) 13%, transparent),
+    0 2px 6px color-mix(in srgb, var(--night) 5%, transparent);
+}
+:root[data-mode='dark'] {
+  --scrim: color-mix(in srgb, black 62%, transparent);
+  --elevation: 0 8px 30px rgb(0 0 0 / 30%);
+}
