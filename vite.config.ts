@@ -6,6 +6,12 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   build: {
-    rolldownOptions: { input: { index: resolve('index.html'), demo: resolve('demo.html') } },
+    rolldownOptions: {
+      input: {
+        index: resolve('index.html'),
+        demo: resolve('demo.html'),
+        evolucion: resolve('evolucion.html'),
+      },
+    },
   },
 })

@@ -10,7 +10,7 @@ async function openCase(page: Page) {
   await expect(page.locator('h1')).toHaveText('Autorización de residencia')
 }
 test.beforeEach(async ({ page }) => {
-  await page.goto('/demo.html')
+  await page.goto('/')
   await expect(page.locator('h1')).toHaveText('Recordatorios')
 })
 
@@ -104,7 +104,7 @@ test('Use keyboard in calendar and searchable picker, reschedule without losing 
 
 test('Avoid overwriting changes saved in another tab', async ({ page, context }) => {
   const other = await context.newPage()
-  await other.goto('/demo.html')
+  await other.goto('/')
   await action(page, 'toggle').click()
   await expect(other.locator('#storage')).toContainText('otra pestaña')
   await action(other, 'toggle').click()

@@ -15,13 +15,14 @@ bun run dev
 
 Open the URL Vite prints. The React app needs a web server, so opening the source HTML from disk will not start it.
 
-| Entry                  | What to try                                                                                                                                                |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `./#evolucion`         | Compare versions on desktop and mobile. Enlarge an image, use the arrow keys to browse and press Escape to return.                                         |
-| `./#sprints`           | Compare the four cumulative steps in v10 and v11, from clients to reminders. Each step stores its own data.                                                |
-| `./#laboratorio`       | Switch between six palettes and light or dark mode without leaving the current view.                                                                       |
-| `./demo.html`          | Try the latest prototype on its own. Open **Clientes**, select **María Demo** and follow **Autorización de residencia** to edit a phase or add a reminder. |
-| `./demo.html#sprint=2` | Open one sprint directly. Change the number from 1 to 4.                                                                                                   |
+| Entry                         | What to try                                                                                                                                                |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `./`                          | Open the v11 prototype. Use **Archivo** in the notice to return to the evolution index. Open **Clientes**, select **María Demo** and follow **Autorización de residencia** to edit a phase or add a reminder. |
+| `./#sprint=2`                 | Open one sprint directly. Change the number from 1 to 4.                                                                                                   |
+| `./evolucion.html#evolucion`  | Compare versions on desktop and mobile. Enlarge an image, use the arrow keys to browse and press Escape to return.                                         |
+| `./evolucion.html#sprints`    | Compare the four cumulative steps in v10 and v11, from clients to reminders. Each step stores its own data.                                                |
+| `./evolucion.html#laboratorio` | Switch between six palettes and light or dark mode without leaving the current view.                                                                      |
+| `./demo.html`                 | Open the same v11 prototype under its previous URL.                                                                                                        |
 
 ## Build and test
 

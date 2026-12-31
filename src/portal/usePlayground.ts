@@ -8,8 +8,8 @@ export function usePlayground(lab: boolean) {
   const [dark, setDark] = useState(false)
   const frame = useRef<HTMLIFrameElement>(null)
   const mode = dark ? 'dark' : 'light'
-  const target = historical ? 'archive/v10.html' : 'demo.html'
-  const src = lab ? 'demo.html?lab' : target + '#sprint=' + step
+  const target = historical ? 'archive/v10.html' : './'
+  const src = lab ? './?lab' : target + '#sprint=' + step
   function update(p: string, d: boolean) {
     setPalette(p)
     setDark(d)

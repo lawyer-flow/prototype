@@ -57,7 +57,7 @@ function Portal() {
             >
               {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
             </button>
-            <a href="demo.html" className="primary">
+            <a href="./" className="primary">
               Probar v{versions[latest].id}
               <ArrowUpRight size={17} />
             </a>

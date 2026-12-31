@@ -11,7 +11,7 @@ test.beforeEach(({ page }) => {
 test.afterEach(() => expect(errors).toEqual([]))
 
 test('Compare, swap and enlarge versions without losing keyboard focus', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/evolucion.html')
   const panels = page.locator('select')
   await expect(panels.last()).toHaveValue(String(versions.length - 1))
   await panels.last().selectOption('0')
@@ -46,7 +46,7 @@ test('Compare, swap and enlarge versions without losing keyboard focus', async (
   expect(total).toBe(versions.length * 8)
 })
 test('Historical HTMLs open with demo data', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/evolucion.html')
   const links = await page
     .locator('.entry a')
     .evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
@@ -62,7 +62,7 @@ test('Historical HTMLs open with demo data', async ({ page }) => {
   }
 })
 test('Each sprint adds its own functionality and keeps its changes separate', async ({ page }) => {
-  await page.goto('/#sprints')
+  await page.goto('/evolucion.html#sprints')
   for (const [i, s] of sprints.entries()) {
     await page.locator('.choices button').nth(i).click()
     const frame = page.frameLocator('iframe')
@@ -84,7 +84,7 @@ test('Each sprint adds its own functionality and keeps its changes separate', as
   }
 })
 test('Lab changes six palettes without leaving the current view', async ({ page }) => {
-  await page.goto('/#laboratorio')
+  await page.goto('/evolucion.html#laboratorio')
   const frame = page.frameLocator('iframe')
   await frame.locator('#nav [data-id="clients"]').click()
   for (const [k, v] of Object.entries(palettes)) {
@@ -97,8 +97,15 @@ test('Lab changes six palettes without leaving the current view', async ({ page 
   await frame.locator('[data-do="mode"]').click()
   await expect(page.getByText('Claro', { exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
+test('Homepage opens v11 and Archivo returns to the evolution index', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('h1')).toHaveText('Recordatorios')
+  await page.getByRole('link', { name: '← Archivo' }).click()
+  await expect(page).toHaveURL(/evolucion\.html#evolucion/)
+  await expect(page.locator('h1')).toHaveText('Evolución del diseño')
+})
 test('Create a client, case, phase and linked reminder, then reset', async ({ page }) => {
-  await page.goto('/demo.html')
+  await page.goto('/')
   const act = (name: string) =>
     page
       .locator('[data-do="' + name + '"]')
@@ -142,7 +149,7 @@ test('Create a client, case, phase and linked reminder, then reset', async ({ pa
 })
 test('Mobile calendar, search and theme', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
-  await page.goto('/demo.html')
+  await page.goto('/')
   await page.locator('.mobile-cal').click()
   await page.locator('.day.today').click()
   await expect(page.locator('.selected-day')).toBeVisible()
@@ -158,7 +165,7 @@ test('Mobile calendar, search and theme', async ({ page }) => {
 test('Bad local data can be reset and missing images leave a working comparison', async ({
   page,
 }) => {
-  await page.goto('/demo.html')
+  await page.goto('/')
   await page.evaluate(() => localStorage.setItem('lawyer-flow.prototype.v11.demo.4', 'bad-json'))
   await page.reload()
   await expect(page.locator('#storage')).toContainText('Datos locales incompatibles')
@@ -167,7 +174,7 @@ test('Bad local data can be reset and missing images leave a working comparison'
   await page.locator('[data-do="yes"]').click()
   await expect(page.locator('#storage')).toBeEmpty()
   await page.route('**/01-agenda-pc.png', (route) => route.abort())
-  await page.goto('/')
+  await page.goto('/evolucion.html')
   await expect(page.locator('.shot .fallback')).toContainText('Sin captura')
   await expect(page.locator('.panel a').first()).toHaveAttribute('href', 'archive/v01.html')
   await page.locator('select').first().selectOption('1')
@@ -180,7 +187,7 @@ test('Responsive portal and live preview fit mobile, tablet and desktop', async 
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height })
-    for (const path of ['/', '/#laboratorio', '/#sprints', '/demo.html']) {
+    for (const path of ['/', '/evolucion.html', '/evolucion.html#laboratorio', '/evolucion.html#sprints']) {
       await page.goto(path)
       await expect(page.locator('h1')).toBeVisible()
       if (path.includes('#')) await expect(page.frameLocator('iframe').locator('h1')).toBeVisible()
@@ -192,7 +199,7 @@ test('Responsive portal and live preview fit mobile, tablet and desktop', async 
   }
 })
 test('Switch between the original v10 and v11 at the same sprint', async ({ page }) => {
-  await page.goto('/#sprints')
+  await page.goto('/evolucion.html#sprints')
   await page.getByRole('button', { name: 'V10' }).click()
   for (let n = 1; n <= 4; n++) {
     await page
@@ -206,14 +213,14 @@ test('Switch between the original v10 and v11 at the same sprint', async ({ page
     )
   }
   await page.getByRole('button', { name: 'V' + versions.at(-1)!.id }).click()
-  await expect(page.locator('iframe')).toHaveAttribute('src', 'demo.html#sprint=4')
+  await expect(page.locator('iframe')).toHaveAttribute('src', './#sprint=4')
 })
 
 test('Portal theme follows the system until changed and persists across views', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
-  await page.goto('/')
+  await page.goto('/evolucion.html')
   const root = page.locator('html')
   await expect(root).toHaveAttribute('data-portal-theme', 'dark')
   await page.getByRole('button', { name: 'Activar modo claro' }).click()

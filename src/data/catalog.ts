@@ -11,7 +11,7 @@ export type Scene = keyof typeof scenes
 export type Device = 'pc' | 'movil'
 export const devices = { pc: 'Escritorio', movil: 'Móvil' }
 export const prefix = (i: number) => String(versions[i].id).padStart(2, '0')
-export const demo = (i: number) => (i === latest ? 'demo.html' : 'archive/v' + prefix(i) + '.html')
+export const demo = (i: number) => (i === latest ? './' : 'archive/v' + prefix(i) + '.html')
 export const image = (i: number, scene: Scene, device: Device) =>
   'screenshots/' + prefix(i) + '-' + scene + '-' + device + '.png'
 export const sprints = [

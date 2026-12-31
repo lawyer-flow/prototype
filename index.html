@@ -1,18 +1,25 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-palette="azul" data-mode="light" data-lab="no">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lawyer Flow · Prototipos</title>
-    <link rel="icon" href="./assets/mark.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; object-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Lawyer Flow · Demo</title>
     <meta
       name="description"
-      content="Compara los diseños de Lawyer Flow y prueba sus flujos con datos ficticios."
+      content="Prototipo interactivo de Lawyer Flow con clientes, expedientes y recordatorios ficticios."
     />
+
+    <link rel="icon" href="./assets/mark.png" />
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Activa JavaScript para explorar los prototipos.</noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <noscript>Activa JavaScript para usar esta demostración local con datos ficticios.</noscript>
+    <script type="module" src="/src/prototype/main.tsx"></script>
   </body>
 </html>

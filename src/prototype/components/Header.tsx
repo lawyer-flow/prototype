@@ -83,7 +83,15 @@ function Notice() {
   return (
     <>
       {window === parent && (
-        <a href={lab ? './#laboratorio' : sprint ? './#sprints' : './#evolucion'}>
+        <a
+          href={
+            lab
+              ? 'evolucion.html#laboratorio'
+              : sprint
+                ? 'evolucion.html#sprints'
+                : 'evolucion.html#evolucion'
+          }
+        >
           ← {lab ? 'Laboratorio' : sprint ? 'Sprints' : 'Archivo'}
         </a>
       )}{' '}
